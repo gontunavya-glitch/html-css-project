@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Upload Resume</title>
+
+<style>
+
+/* ===== SAME BACKGROUND ===== */
+body{
+    margin:0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: linear-gradient(135deg,#4facfe,#00f2fe);
+    min-height:100vh;
+}
+
+/* ===== NAVBAR ===== */
+.navbar{
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(10px);
+    padding:15px 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    color:white;
+}
+
+.navbar h2{
+    margin:0;
+}
+
+.navbar a{
+    text-decoration:none;
+    color:white;
+    font-weight:bold;
+}
+
+/* ===== CENTER CONTAINER ===== */
+.container{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:80vh;
+}
+
+/* ===== UPLOAD CARD ===== */
+.upload-card{
+    background:white;
+    width:420px;
+    padding:35px;
+    text-align:center;
+    border-radius:15px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+.upload-card h2{
+    margin-bottom:10px;
+}
+
+.upload-card p{
+    color:gray;
+}
+
+/* ===== FILE INPUT ===== */
+input[type="file"]{
+    margin-top:20px;
+    padding:10px;
+}
+
+/* ===== BUTTON STYLE ===== */
+button{
+    margin-top:15px;
+    padding:12px 25px;
+    border:none;
+    background:#4facfe;
+    color:white;
+    font-size:16px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#0077ff;
+}
+
+/* BACK BUTTON */
+.back-btn{
+    background:#6c757d;
+}
+
+.back-btn:hover{
+    background:#444;
+}
+
+/* ===== FILE NAME ===== */
+#fileName{
+    margin-top:15px;
+    font-weight:bold;
+    color:#333;
+}
+
+/* ===== FOOTER ===== */
+.footer{
+    text-align:center;
+    color:white;
+    padding:15px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<div class="navbar">
+    <h2>Resume Analyzer</h2>
+    <a href="homepage.html">Home</a>
+</div>
+
+<!-- ===== UPLOAD SECTION ===== -->
+<div class="container">
+
+    <div class="upload-card">
+
+        <h2>📂 Upload Your Resume</h2>
+        <p>Select your resume (PDF / DOC / DOCX)</p>
+
+        <input type="file" id="resumeFile" accept=".pdf,.doc,.docx">
+
+        <div id="fileName"></div>
+
+        <button onclick="uploadResume()">Upload Resume</button>
+
+        <br>
+
+        <!-- ✅ BACK TO HOME BUTTON -->
+        <a href="home.html">
+            <button class="back-btn">⬅ Back to Home</button>
+        </a>
+
+    </div>
+
+</div>
+
+<div class="footer">
+    © 2026 Resume Analyzer for Career Success
+</div>
+
+<script>
+
+/* Show selected file name */
+document.getElementById("resumeFile").addEventListener("change", function(){
+    if(this.files.length > 0){
+        document.getElementById("fileName").innerText =
+        "Selected File: " + this.files[0].name;
+    }
+});
+
+/* Upload action */
+function uploadResume(){
+    let file = document.getElementById("resumeFile").files.length;
+
+    if(file === 0){
+        alert("Please select a resume first!");
+    }else{
+        alert("✅ Resume Uploaded Successfully!");
+    }
+}
+
+</script>
+
+</body>
+</html>

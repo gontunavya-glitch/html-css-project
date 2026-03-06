@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Improve Resume</title>
+
+<style>
+
+/* ===== BACKGROUND ===== */
+body{
+    margin:0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: linear-gradient(135deg,#4facfe,#00f2fe);
+    min-height:100vh;
+}
+
+/* ===== NAVBAR ===== */
+.navbar{
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(10px);
+    padding:15px 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    color:white;
+}
+
+.navbar a{
+    color:white;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+/* ===== MAIN CONTAINER ===== */
+.container{
+    padding:40px;
+    text-align:center;
+    color:white;
+}
+
+/* ===== CARD ===== */
+.card{
+    background:white;
+    color:#333;
+    max-width:750px;
+    margin:auto;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+    text-align:left;
+}
+
+.card h2{
+    text-align:center;
+}
+
+/* ===== SECTIONS ===== */
+.section{
+    margin-top:20px;
+}
+
+.section h3{
+    color:#4facfe;
+}
+
+/* ===== TEXTAREA ===== */
+textarea{
+    width:100%;
+    height:90px;
+    padding:10px;
+    border-radius:8px;
+    border:1px solid #ccc;
+    margin-top:8px;
+    resize:none;
+}
+
+/* ===== BUTTON ===== */
+button{
+    margin-top:20px;
+    padding:12px 25px;
+    border:none;
+    background:#4facfe;
+    color:white;
+    font-size:16px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#0077ff;
+}
+
+.back-btn{
+    background:#6c757d;
+}
+
+.back-btn:hover{
+    background:#444;
+}
+
+/* ===== FOOTER ===== */
+.footer{
+    text-align:center;
+    color:white;
+    padding:15px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <h2>Resume Analyzer</h2>
+    <a href="homepage.html">Home</a>
+</div>
+
+<div class="container">
+
+<h1>✨ Improve Your Resume</h1>
+
+<div class="card">
+
+<h2>AI Resume Suggestions</h2>
+
+<div class="section">
+<h3>✅ Add Strong Career Objective</h3>
+<textarea>
+Motivated software developer with strong skills in Java, Web Development and problem solving seeking opportunities to build scalable applications.
+</textarea>
+</div>
+
+<div class="section">
+<h3>✅ Improve Project Description</h3>
+<textarea>
+Developed a Resume Analyzer web application using HTML, CSS, and JavaScript with resume upload and analysis features.
+</textarea>
+</div>
+
+<div class="section">
+<h3>✅ Add Achievements</h3>
+<textarea>
+Solved 150+ DSA problems and participated in national level coding contests.
+</textarea>
+</div>
+
+<div class="section">
+<h3>✅ Include Keywords</h3>
+<textarea>
+Java, Data Structures, Algorithms, Web Development, Problem Solving, GitHub, SQL
+</textarea>
+</div>
+
+<!-- BUTTONS -->
+<button onclick="downloadResume()">⬇ Download Improved Resume</button>
+
+<br>
+
+<a href="analyze.html">
+<button class="back-btn">⬅ Back to Analysis</button>
+</a>
+
+<a href="homepage.html">
+<button class="back-btn">🏠 Home</button>
+</a>
+
+</div>
+
+<button onclick="downloadResume()">⬇ Download Improved Resume</button>
+
+</div>
+
+<div class="footer">
+© 2026 Resume Analyzer for Career Success
+</div>
+
+<script>
+
+function downloadResume(){
+
+const resumeContent = `
+==============================
+        NAVYA GONTU
+==============================
+
+Email: navyagontu@email.com
+Phone: +91 9876543210
+Location: Andhra Pradesh, India
+
+--------------------------------
+CAREER OBJECTIVE
+--------------------------------
+Motivated software developer with strong skills in Java,
+Web Development and problem solving seeking opportunities
+to build scalable applications.
+
+--------------------------------
+SKILLS
+--------------------------------
+• Java
+• HTML
+• CSS
+• JavaScript
+• Data Structures
+• SQL
+
+--------------------------------
+PROJECTS
+--------------------------------
+Resume Analyzer for Career Success
+- Developed using HTML, CSS, JavaScript
+- Upload and analyze resume features
+- Responsive UI design
+
+--------------------------------
+ACHIEVEMENTS
+--------------------------------
+• Solved 150+ DSA problems
+• Participated in coding contests
+
+--------------------------------
+LANGUAGES
+--------------------------------
+English, Telugu, Hindi
+
+==============================
+`;
+
+    /* Create downloadable file */
+    const blob = new Blob([resumeContent], { type: "text/plain" });
+
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = "Improved_Resume.txt";
+
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+}
+
+</script>
+
+</body>
+</html>
